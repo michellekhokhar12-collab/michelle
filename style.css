@@ -221,18 +221,16 @@ section {
 .avatar-placeholder {
     position: relative;
     z-index: 1;
-    width: 310px;
-    height: 360px;
-    border: 1px dashed var(--royal-purple);
-    border-radius: 48% 48% 20px 20px;
-    background: linear-gradient(145deg, #EDE4F1, #E9DDC9);
+    width: 480px;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    background: transparent;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center;
-    box-shadow: var(--shadow);
-    animation: avatarFloat 4s ease-in-out infinite;
+    box-shadow: none;
+    animation: none;
 }
 
 .avatar-emoji {
@@ -282,9 +280,11 @@ section {
     animation-delay: 1s;
 }
 
-@keyframes avatarFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+.avatar-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
 
 @keyframes labelFloat {
