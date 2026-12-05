@@ -203,10 +203,11 @@ section {
 
 .hero-visual {
     position: relative;
-    min-height: 440px;
+    min-height: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
+    margin-top: 0;
 }
 
 .avatar-glow {
