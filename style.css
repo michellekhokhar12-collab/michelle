@@ -115,13 +115,13 @@ section {
 
 .hero {
     max-width: 1250px;
-    min-height: 650px;
+    min-height: 0;
     margin: auto;
-    padding: 90px 6%;
+    padding: 30px 6% 45px;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    gap: 50px;
+    gap: 35px;
 }
 
 .eyebrow {
