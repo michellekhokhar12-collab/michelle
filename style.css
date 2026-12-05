@@ -271,7 +271,7 @@ section {
 
 .label-two {
     bottom: 65px;
-    right: 0;
+    right: -35px;
     animation-delay: 1s;
 }
 
