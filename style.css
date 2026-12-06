@@ -282,6 +282,7 @@ section {
     height: auto;
     object-fit: contain;
     display: block;
+    transition: opacity 180ms ease;
 }
 
 @keyframes labelFloat {
