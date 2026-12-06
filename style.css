@@ -269,15 +269,14 @@ section {
     margin-right: 5px;
 }
 
-.
 .label-one {
-    top: 45px;
-    left: 0;
+    top: 130px;
+    left: 20px;
 }
 
 .label-two {
     bottom: 45px;
-    right: 0;
+    right: 20px;
     animation-delay: 1s;
 }
 
