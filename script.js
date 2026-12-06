@@ -5,34 +5,111 @@
 // =====================================
 
 
-// 1. AVATAR MOUSE TRACKING
+// =====================================
+// 1. INTERACTIVE AVATAR
+// =====================================
 
 const avatar = document.querySelector(".avatar-placeholder");
+const avatarImage = document.getElementById("interactive-avatar");
 
-document.addEventListener("mousemove", function(event) {
+if (avatar && avatarImage) {
 
-    if (!avatar) return;
+    const poses = [
+        "avatar-center.png",
+        "avatar-blink.png",
+        "avatar-eyes-left.png",
+        "avatar-eyes-right.png",
+        "avatar-head-left.png",
+        "avatar-head-right.png"
+    ];
 
-    const rect = avatar.getBoundingClientRect();
+    // Preload all avatar images
+    poses.forEach(function(file) {
+        const image = new Image();
+        image.src = file;
+    });
 
-    const avatarCenterX = rect.left + rect.width / 2;
-    const avatarCenterY = rect.top + rect.height / 2;
+    let targetPose = "avatar-center.png";
+    let displayedPose = "avatar-center.png";
+    let isBlinking = false;
+    let swapTimer;
 
-    const mouseX = event.clientX;
-    const mouseY = event.clientY;
+    avatarImage.style.transition = "opacity 180ms ease";
 
-    const distanceX = mouseX - avatarCenterX;
-    const distanceY = mouseY - avatarCenterY;
+    // Change avatar pose smoothly
+    function displayPose(file) {
 
-    const angle = Math.atan2(distanceY, distanceX);
+        if (displayedPose === file) return;
 
-    const moveX = Math.cos(angle) * 5;
-    const moveY = Math.sin(angle) * 5;
+        displayedPose = file;
 
-    avatar.style.setProperty("--eye-x", moveX + "px");
-    avatar.style.setProperty("--eye-y", moveY + "px");
+        clearTimeout(swapTimer);
 
-});
+        avatarImage.style.opacity = "0";
+
+        swapTimer = setTimeout(function() {
+            avatarImage.src = file;
+            avatarImage.style.opacity = "1";
+        }, 100);
+    }
+
+    function setTargetPose(file) {
+        targetPose = file;
+
+        if (!isBlinking) {
+            displayPose(file);
+        }
+    }
+
+    // Follow the cursor horizontally
+    document.addEventListener("mousemove", function(event) {
+
+        const rect = avatar.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const distance = event.clientX - centerX;
+
+        if (distance < -rect.width * 0.45) {
+            setTargetPose("avatar-head-left.png");
+        } else if (distance < -rect.width * 0.12) {
+            setTargetPose("avatar-eyes-left.png");
+        } else if (distance > rect.width * 0.45) {
+            setTargetPose("avatar-head-right.png");
+        } else if (distance > rect.width * 0.12) {
+            setTargetPose("avatar-eyes-right.png");
+        } else {
+            setTargetPose("avatar-center.png");
+        }
+
+    });
+
+    // Return to centre when cursor leaves the browser
+    window.addEventListener("mouseout", function(event) {
+        if (!event.relatedTarget) {
+            setTargetPose("avatar-center.png");
+        }
+    });
+
+    // Occasional natural blink
+    function scheduleBlink() {
+
+        const delay = 4500 + Math.random() * 3500;
+
+        setTimeout(function() {
+
+            isBlinking = true;
+            displayPose("avatar-blink.png");
+
+            setTimeout(function() {
+                isBlinking = false;
+                displayPose(targetPose);
+                scheduleBlink();
+            }, 180);
+
+        }, delay);
+    }
+
+    scheduleBlink();
+}
 
 
 // 2. SMOOTH SCROLL FOR NAVIGATION
