@@ -61,27 +61,32 @@ if (avatar && avatarImage) {
         }
     }
 
-    // Follow the cursor horizontally
-    document.addEventListener("mousemove", function(event) {
+    
+// Follow the cursor only when it is near the avatar
+document.addEventListener("mousemove", function(event) {
 
-        const rect = avatar.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const distance = event.clientX - centerX;
+    const rect = avatar.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const distance = event.clientX - centerX;
 
-        if (distance < -rect.width * 0.45) {
-            setTargetPose("avatar-head-left.png");
-        } else if (distance < -rect.width * 0.12) {
-            setTargetPose("avatar-eyes-left.png");
-        } else if (distance > rect.width * 0.45) {
-            setTargetPose("avatar-head-right.png");
-        } else if (distance > rect.width * 0.12) {
-            setTargetPose("avatar-eyes-right.png");
-        } else {
-            setTargetPose("avatar-center.png");
-        }
+    const interactionRange = 320;
 
-    });
+    if (Math.abs(distance) > interactionRange) {
+        setTargetPose("avatar-center.png");
+    } else if (distance < -rect.width * 0.45) {
+        setTargetPose("avatar-head-left.png");
+    } else if (distance < -rect.width * 0.12) {
+        setTargetPose("avatar-eyes-left.png");
+    } else if (distance > rect.width * 0.45) {
+        setTargetPose("avatar-head-right.png");
+    } else if (distance > rect.width * 0.12) {
+        setTargetPose("avatar-eyes-right.png");
+    } else {
+        setTargetPose("avatar-center.png");
+    }
 
+});
+    
     // Return to centre when cursor leaves the browser
     window.addEventListener("mouseout", function(event) {
         if (!event.relatedTarget) {
