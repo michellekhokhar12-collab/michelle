@@ -39,19 +39,19 @@ if (avatar && avatarImage) {
     // Change avatar pose smoothly
     function displayPose(file) {
 
-        if (displayedPose === file) return;
+    if (displayedPose === file) return;
 
+    clearTimeout(swapTimer);
+
+    const nextImage = new Image();
+
+    nextImage.onload = function() {
+        avatarImage.src = file;
         displayedPose = file;
+    };
 
-        clearTimeout(swapTimer);
-
-        avatarImage.style.opacity = "0";
-
-        swapTimer = setTimeout(function() {
-            avatarImage.src = file;
-            avatarImage.style.opacity = "1";
-        }, 100);
-    }
+    nextImage.src = file;
+}
 
     function setTargetPose(file) {
         targetPose = file;
@@ -92,7 +92,7 @@ if (avatar && avatarImage) {
     // Occasional natural blink
     function scheduleBlink() {
 
-        const delay = 4500 + Math.random() * 3500;
+        const delay = 2000 + Math.random() * 500;
 
         setTimeout(function() {
 
